@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Inventario - Control CRUD</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- VISTA DE LOGIN -->
+    <main id="vista-login" class="auth-wrapper">
+        <div class="auth-card">
+            <div class="auth-header">
+                <span class="badge">ITLA · Gestión de Almacén</span>
+                <h1>Sistema de Inventario</h1>
+                <p>Inicie sesión para administrar el catálogo de productos</p>
+            </div>
+
+            <form id="form-login" novalidate>
+                <div class="form-group">
+                    <label for="login-usuario">Usuario</label>
+                    <input type="text" id="login-usuario" name="usuario" placeholder="Ej. admin" autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Contraseña</label>
+                    <input type="password" id="login-password" name="password" placeholder="••••••••" autocomplete="current-password">
+                </div>
+                <div id="login-alerta" class="alerta oculto" role="alert"></div>
+                <button type="submit" id="btn-login" class="btn btn-primary btn-block">Iniciar Sesión</button>
+            </form>
+
+            <div class="auth-hint">
+                <small>Credenciales de acceso: <strong>admin</strong> / <strong>Admin123*</strong></small>
+            </div>
+        </div>
+    </main>
+
+    <!-- VISTA PRINCIPAL DEL SISTEMA (DASHBOARD CRUD) -->
+    <div id="vista-dashboard" class="app-container oculto">
+        <header class="topbar">
+            <div class="topbar-brand">
+                <h2>InventarioCrud</h2>
+                <span class="badge-online">En línea</span>
+            </div>
+            <div class="topbar-user">
+                <span id="usuario-activo">Usuario: admin</span>
+                <button type="button" id="btn-logout" class="btn btn-outline">Cerrar Sesión</button>
+            </div>
+        </header>
+
+        <main class="main-grid">
+            <!-- PANEL IZQUIERDO: FORMULARIO CREAR / ACTUALIZAR -->
+            <section class="card form-panel">
+                <h3 id="titulo-formulario">Registrar Producto</h3>
+                <form id="form-producto" novalidate>
+                    <input type="hidden" id="producto-id" value="">
+
+                    <div class="form-group">
+                        <label for="prod-nombre">Nombre del Producto *</label>
+                        <input type="text" id="prod-nombre" placeholder="Ej. Teclado Mecánico RGB">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prod-categoria">Categoría *</label>
+                        <input type="text" id="prod-categoria" placeholder="Ej. Periféricos">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="prod-precio">Precio (RD$) *</label>
+                            <input type="number" id="prod-precio" step="0.01" placeholder="0.00">
+                        </div>
+                        <div class="form-group">
+                            <label for="prod-stock">Stock *</label>
+                            <input type="number" id="prod-stock" step="1" placeholder="0">
+                        </div>
+                    </div>
+
+                    <div id="form-alerta" class="alerta oculto" role="alert"></div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="btn-guardar-producto" class="btn btn-primary">Guardar Producto</button>
+                        <button type="button" id="btn-cancelar-edicion" class="btn btn-secondary oculto">Cancelar</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- PANEL DERECHO: BUSCADOR Y TABLA DE PRODUCTOS -->
+            <section class="card table-panel">
+                <div class="table-header">
+                    <div>
+                        <h3>Catálogo de Productos</h3>
+                        <p id="contador-productos" class="subtitle">Mostrando 0 productos</p>
+                    </div>
+                    <div class="search-box">
+                        <input type="text" id="input-buscar" placeholder="Buscar por nombre o categoría...">
+                        <button type="button" id="btn-buscar" class="btn btn-secondary">Buscar</button>
+                        <button type="button" id="btn-limpiar-busqueda" class="btn btn-outline">Limpiar</button>
+                    </div>
+                </div>
+
+                <div id="tabla-alerta" class="alerta oculto" role="alert"></div>
+
+                <div class="table-responsive">
+                    <table id="tabla-productos">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Categoría</th>
+                                <th>Precio</th>
+                                <th>Stock</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-productos">
+                            <!-- Filas renderizadas dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
